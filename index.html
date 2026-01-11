@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sitting Posture Correction System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="main-header">
+            <div class="logo-container">
+                <div class="logo-icon"></div>
+                <h1>Smart Sitting Posture Correction System</h1>
+            </div>
+            <div class="header-controls">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Column: Camera & Status -->
+            <section class="camera-section card">
+                <h2>Live Monitoring</h2>
+                <div class="camera-feed-placeholder" id="camera-feed">
+                    <div class="camera-overlay">
+                        <div class="status-badge" id="posture-status-badge">Good Posture</div>
+                    </div>
+                    <div class="face-guide"></div>
+                    <p class="camera-text">Camera Feed Active</p>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Neck Angle</span>
+                        <span class="metric-value" id="neck-angle">15°</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Back Angle</span>
+                        <span class="metric-value" id="back-angle">95°</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Session Time</span>
+                        <span class="metric-value" id="session-timer">00:00:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Feedback & Controls -->
+            <div class="sidebar-column">
+                <!-- Feedback Panel -->
+                <section class="feedback-section card">
+                    <h2>Real-Time Feedback</h2>
+                    <div class="feedback-display" id="feedback-display">
+                        <div class="feedback-icon" id="feedback-icon">✓</div>
+                        <p class="feedback-message" id="feedback-message">Keep up the good work!</p>
+                    </div>
+                    
+                    <div class="control-group">
+                        <button id="simulate-btn" class="btn primary-btn">Simulate Posture Change</button>
+                        <div class="toggle-container">
+                            <label for="audio-toggle">Audio Feedback</label>
+                            <label class="switch">
+                                <input type="checkbox" id="audio-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Posture History -->
+                <section class="history-section card">
+                    <h2>Posture History</h2>
+                    <div class="daily-score">
+                        <span class="score-label">Daily Score</span>
+                        <div class="score-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart blue">
+                                <path class="circle-bg"
+                                  d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <path class="circle" id="score-circle-path"
+                                  stroke-dasharray="85, 100"
+                                  d="M18 2.0845
+                                    a 15.9155 15.9155 0 0 1 0 31.831
+                                    a 15.9155 15.9155 0 0 1 0 -31.831"
+                                />
+                                <text x="18" y="20.35" class="percentage" id="score-text">85</text>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-bar-container">
+                        <div class="stats-label">
+                            <span>Good</span>
+                            <span>Poor</span>
+                        </div>
+                        <div class="stats-bar">
+                            <div class="bar-segment good" style="width: 70%"></div>
+                            <div class="bar-segment poor" style="width: 30%"></div>
+                        </div>
+                        <div class="stats-values">
+                            <span>4h 12m</span>
+                            <span>1h 48m</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Bottom Section: User Settings -->
+            <section class="settings-section card full-width">
+                <h2>User Calibration</h2>
+                <form id="settings-form" class="settings-form">
+                    <div class="input-group">
+                        <label for="user-height">User Height (cm)</label>
+                        <input type="number" id="user-height" placeholder="e.g. 175" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="chair-height">Chair Height (cm)</label>
+                        <input type="number" id="chair-height" placeholder="e.g. 45" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="desk-height">Desk Height (cm)</label>
+                        <input type="number" id="desk-height" placeholder="e.g. 75" required>
+                    </div>
+                    <button type="submit" class="btn secondary-btn">Save Calibration</button>
+                </form>
+                <div id="save-notification" class="notification hidden">Settings Saved Successfully!</div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
